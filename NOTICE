@@ -1,0 +1,12 @@
+Third-Party Attributions & Notices
+==================================
+
+1. 3D ASCII GLSL Shader Pipeline Inspiration
+   Inspired by the 3D ASCII point-cloud & bloom rendering concept ("The Christmas Code") by Luca Radez (@luca_radez).
+   The Chemist New Year scene, cinematic red-drop camera tracking, 6-layer chemical Erlenmeyer simulation,
+   progressive yellow/white blinking rim, lab-coated chemist + envelope animation, bilingual WebGL2 UI, local ISO-18004
+   QR generator, and hardened 30-day PHP sharing backend were designed and authored by Hüseyin Pehlivan.
+
+2. JetBrains Mono Font (`fonts/`)
+   Licensed under the SIL Open Font License 1.1.
+   See `fonts/OFL.txt` for the full license text.

@@ -1,0 +1,41 @@
+name: PHP, License & Security Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+
+      - name: PHP syntax check
+        run: |
+          for f in index.php api.php storage.php cleanup.php; do
+            php -l "$f"
+          done
+
+      - name: Verify MIT license files & SPDX headers
+        run: |
+          test -f LICENSE
+          test -f LICENSE.md
+          test -f NOTICE
+          for f in index.html carol-data.js index.php api.php storage.php cleanup.php; do
+            grep -q "SPDX-License-Identifier: MIT" "$f"
+          done
+
+      - name: Verify 30-day CLI cleanup script
+        run: |
+          mkdir -p /tmp/test-chemist-data/cards
+          printf '{"id":"expiredtest1","title":"TEST","expires_at":1000}' > /tmp/test-chemist-data/cards/expiredtest1.json
+          CHEMIST_DATA_DIR=/tmp/test-chemist-data php cleanup.php
+          test ! -f /tmp/test-chemist-data/cards/expiredtest1.json
