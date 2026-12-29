@@ -1,0 +1,13 @@
+# Runtime 30-day card storage & rate-limit data
+data/
+chemist-newyear-data/
+
+# Optional custom MP3 tracks (drop your own 1.mp3..11.mp3 locally or on server)
+mp3/*.mp3
+
+# Unused raw audio, temp archives & OS metadata
+carol.m4a
+*.log
+*.zip
+.DS_Store
+Thumbs.db
