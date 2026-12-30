@@ -14,10 +14,10 @@
 ## 🖼️ Önizleme / Visual Preview
 
 ### 1. Canlı Sahne & Özelleştirme Stüdyosu / Live 3D ASCII Studio
-![Pehlivancore New Year 3D ASCII Card Preview](docs/preview-tr.png)
+![Pehlivancore New Year 3D ASCII Card Preview](docs/preview-tr.jpg)
 
 ### 2. Sinematik "Kırmızı Damla" Kamera Geçişi / Cinematic Red-Drop Camera Transition
-![Cinematic Red-Drop Transition](docs/cinematic-drop.png)
+![Cinematic Red-Drop Transition](docs/cinematic-drop.jpg)
 
 ### 3. 1 Aylık (30 Gün) Paylaşım Linki & Karekod (EN) / 30-Day Share Link & QR Modal
 ![30-Day Link and QR Modal](docs/preview-qr-en.png)
