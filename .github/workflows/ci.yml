@@ -35,7 +35,7 @@ jobs:
 
       - name: Verify 30-day CLI cleanup script
         run: |
-          mkdir -p /tmp/test-chemist-data/cards
-          printf '{"id":"expiredtest1","title":"TEST","expires_at":1000}' > /tmp/test-chemist-data/cards/expiredtest1.json
-          CHEMIST_DATA_DIR=/tmp/test-chemist-data php cleanup.php
-          test ! -f /tmp/test-chemist-data/cards/expiredtest1.json
+          mkdir -p /tmp/test-pehlivancore-data/cards
+          printf '{"id":"expiredtest1","title":"TEST","expires_at":1000}' > /tmp/test-pehlivancore-data/cards/expiredtest1.json
+          PEHLIVANCORE_DATA_DIR=/tmp/test-pehlivancore-data php cleanup.php
+          test ! -f /tmp/test-pehlivancore-data/cards/expiredtest1.json

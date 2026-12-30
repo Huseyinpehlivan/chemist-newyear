@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Chemist New Year — 3D ASCII Greeting Card
+ * Pehlivancore New Year — 3D ASCII Greeting Card
  * Bilingual PHP Entrypoint & OG Meta Renderer (index.php)
  *
  * SPDX-License-Identifier: MIT
@@ -87,9 +87,9 @@ if ($kParam !== '') {
 if ($lang === 'en') {
     $ogTitle = $name !== ''
         ? "{$title} for {$name} 🧪"
-        : "{$title} — 3D ASCII Chemist New Year Card 🧪";
+        : "{$title} — 3D ASCII Pehlivancore New Year Card 🧪";
     $ogDesc = $isExpired
-        ? 'This 30-day card has expired. Create your own 3D ASCII Chemist New Year card in seconds!'
+        ? 'This 30-day card has expired. Create your own 3D ASCII Pehlivancore New Year card in seconds!'
         : ($signature !== '' ? "{$message} — {$signature}" : $message);
 } else {
     $ogTitle = $name !== ''

@@ -1,7 +1,7 @@
 # Changelog
 
 ## [1.0.0] - 2026-12-29
-- Initial release of **`Chemist New Year`** (`chemist-newyear`) 3D ASCII WebGL2 greeting card.
+- Initial release of **`Pehlivancore New Year`** (`pehlivancore-newyear`) 3D ASCII WebGL2 greeting card.
 - Added cinematic macro red-drop camera tracking opening (`0.0s -> 2.65s`) and splash shockwave transition.
 - Added 3D Erlenmeyer flask filling up to the neck with 6 alternating Ruby-Red and Emerald-Green chemical layers.
 - Added progressive bottom-to-top golden-yellow contour & helical garland with white/yellow blinking lights.

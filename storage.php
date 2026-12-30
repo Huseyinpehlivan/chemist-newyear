@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Chemist New Year — 3D ASCII Greeting Card
+ * Pehlivancore New Year — 3D ASCII Greeting Card
  * Shared Storage, 30-Day TTL & Security Helpers (storage.php)
  *
  * SPDX-License-Identifier: MIT
@@ -28,14 +28,14 @@ const MAX_REQUEST_BYTES    = 4096;       // 4 KB POST body cap
 
 /**
  * Returns a secure storage directory for persisted 30-day card JSON files.
- * Prefers CHEMIST_DATA_DIR or sibling ../chemist-newyear-data outside the web root.
+ * Prefers PEHLIVANCORE_DATA_DIR or sibling ../pehlivancore-newyear-data outside the web root.
  */
 function card_data_dir(): string {
-    $envDir = getenv('CHEMIST_DATA_DIR');
+    $envDir = getenv('PEHLIVANCORE_DATA_DIR');
     if (is_string($envDir) && $envDir !== '') {
         return rtrim($envDir, '/\\');
     }
-    $sibling = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'chemist-newyear-data';
+    $sibling = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'pehlivancore-newyear-data';
     if (is_dir($sibling) && is_writable($sibling)) {
         return $sibling;
     }

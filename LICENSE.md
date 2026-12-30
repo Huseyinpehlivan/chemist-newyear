@@ -1,7 +1,7 @@
 # 📜 Lisans / License (`MIT`)
 
-Bu proje (**`chemist-newyear` / `chemist-newyear` — 3D ASCII Kimya Yılbaşı Kartı**), **MIT Lisansı** altında açık kaynak olarak lisanslanmıştır.
-This project (**`chemist-newyear` / `chemist-newyear` — 3D ASCII Chemist New Year Card**) is open-source software licensed under the **MIT License**.
+Bu proje (**`pehlivancore-newyear` / `Pehlivancore New Year` — 3D ASCII Kimya Yılbaşı Kartı**), **MIT Lisansı** altında açık kaynak olarak lisanslanmıştır.
+This project (**`pehlivancore-newyear` / `Pehlivancore New Year` — 3D ASCII Pehlivancore New Year Card**) is open-source software licensed under the **MIT License**.
 
 ---
 
@@ -13,7 +13,7 @@ This project (**`chemist-newyear` / `chemist-newyear` — 3D ASCII Chemist New Y
 - **Garanti Reddi:** Yazılım *"OLDUĞU GİBİ"* sunulmaktadır; açık veya zımni herhangi bir garanti verilmez.
 
 ### Üçüncü Taraf Bildirimleri (`NOTICE`)
-1. **3D ASCII GLSL Shader Mimarisi İlhamı:** Orijinal 3D ASCII GLSL hattı konsepti Luca Radez (`@luca_radez`, *"The Christmas Code"*) çalışmasından esinlenilerek WebGL2 ES 3.00'a uyarlanmış; `chemist-newyear` sahnesi, sinematik kırmızı damla kamerası, 6 katmanlı kimyasal erlen, sarı-beyaz yanıp sönen ışık çevresi ve önlüklü kimyager mektup sistemi sıfırdan tasarlanmıştır.
+1. **3D ASCII GLSL Shader Mimarisi İlhamı:** Orijinal 3D ASCII GLSL hattı konsepti Luca Radez (`@luca_radez`, *"The Christmas Code"*) çalışmasından esinlenilerek WebGL2 ES 3.00'a uyarlanmış; `pehlivancore-newyear` sahnesi, sinematik kırmızı damla kamerası, 6 katmanlı kimyasal erlen, sarı-beyaz yanıp sönen ışık çevresi ve önlüklü kimyager mektup sistemi sıfırdan tasarlanmıştır.
 2. **JetBrains Mono Yazı Tipi (`fonts/`):** SIL Open Font License 1.1 ile lisanslanmıştır (tam metin: `fonts/OFL.txt`).
 
 ---
