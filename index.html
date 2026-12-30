@@ -980,8 +980,8 @@
   ];
 
   // Chemist final standing spot (right side of Erlenmeyer flask, cleanly visible)
-  const CHEM_POS = [0.96, 0.0, 0.42];
-  const ENV_POS  = [0.56, 1.06, 0.66];
+  const CHEM_POS = [0.85, 0.0, 0.0];
+  const ENV_POS  = [1.10, 0.80, 0.32];
 
   const I18N = {
     tr: {
@@ -1023,7 +1023,7 @@
       waIntroNamed: n => `🧪 Sevgili ${n}, sana özel 3D ASCII yeni yıl mektubu hazırladım:`,
       waIntroAnon: '🧪 Sana özel 3D ASCII yeni yıl mektubu hazırladım:',
       statusRot: 'katman', statusLights: 'ışık', statusPlaying: s => `oynatılıyor · ${s}s`, statusLive: 'mektup açık · WebGL2',
-      cardArrow: n => `mektup → ${n} (Önlüklü Kimyager teslim etti)`, cardDefaultFile: 'lab_erlen_mektup.ascii', defaultCorner: '✦ chemist-newyear',
+      cardArrow: n => `mektup → ${n} (Önlüklü Kimyager teslim etti)`, cardDefaultFile: 'lab_erlen_mektup.ascii', defaultCorner: '✦ Pehlivancore Yeni Yıl',
       sideBubbleHead: '✉ MEKTUP AÇILDI',
       letterBadge: 'ÖNLÜKLÜ KİMYAGERİN MEKTUBU',
       liveBadge: 'CANLI',
@@ -1073,7 +1073,7 @@
       waIntroNamed: n => `🧪 Dear ${n}, I prepared a 3D ASCII Chemist New Year card for you:`,
       waIntroAnon: '🧪 I prepared a 3D ASCII Chemist New Year card for you:',
       statusRot: 'layers', statusLights: 'bulbs', statusPlaying: s => `playing · ${s}s`, statusLive: 'letter open · WebGL2',
-      cardArrow: n => `letter → ${n} (delivered by Lab Chemist)`, cardDefaultFile: 'lab_erlen_letter.ascii', defaultCorner: '✦ chemist-newyear',
+      cardArrow: n => `letter → ${n} (delivered by Lab Chemist)`, cardDefaultFile: 'lab_erlen_letter.ascii', defaultCorner: '✦ Pehlivancore New Year',
       sideBubbleHead: '✉ LETTER OPENED',
       letterBadge: 'SPECIAL LETTER FROM THE LAB',
       liveBadge: 'LIVE',
@@ -1243,7 +1243,7 @@
   // 3. BUILD 3D SCENE
   // =========================================================================
   function buildScene(density) {
-    const rng = new RNG(2027);
+    const rng = new RNG(new Date().getFullYear());
     const STRIDE = 25; // pos3, nrm3, col3, home3, mat, born, seed, shade, motion, li4, lw4
     const chunks = [];
     let totalPts = 0;
@@ -1542,16 +1542,16 @@
       addBoxPart(cx0 + 0.09, 0.22, cz0, 0.11, 0.44, 0.13, [0.18, 0.24, 0.38], LAB_COAT, chemBorn, M_CHEMIST, 0.95);
 
       // Crisp WHITE LAB COAT (long knee-length coat + open front lapels + red tie + green pocket badge!)
-      const nCoat = Math.floor(15000 * density);
+      const nCoat = Math.floor(30000 * density);
       const coatBuf = allocChunk(nCoat);
       for (let j = 0; j < nCoat; j++) {
         const u = rng.next(); // 0 = hem at y=0.38 .. 1 = shoulders at y=1.18
-        const y = 0.38 + u * 0.80;
+        const y = 0.34 + u * 0.92;
         const a = rng.next() * TAU;
         const ca = Math.cos(a), sa = Math.sin(a); // sa > 0 faces camera (+Z)!
         // Flared lower coat hem, neat tailored waist & shoulders
-        const rx = 0.24 - 0.05 * u + 0.04 * (1 - u) * (1 - u);
-        const rz = 0.16 - 0.02 * u;
+        const rx = 0.29 - 0.06 * u + 0.05 * (1 - u) * (1 - u);
+        const rz = 0.19 - 0.02 * u;
         let col = WHITE;
         let shade = 1.25;
         // Front details facing +Z (sa > 0.65)
@@ -1580,13 +1580,13 @@
       }
 
       // Right arm at side + Left arm extended toward center holding the letter!
-      addBoxPart(cx0 + 0.27, 0.92, cz0, 0.10, 0.42, 0.11, WHITE, LAB_COAT, chemBorn, M_CHEMIST, 1.2);
+      addBoxPart(cx0 - 0.27, 0.92, cz0, 0.10, 0.42, 0.11, WHITE, LAB_COAT, chemBorn, M_CHEMIST, 1.2);
       // Outstretched left white-coat sleeve reaching toward ENV_POS
-      const nArm = Math.floor(3200 * density);
+      const nArm = Math.floor(6400 * density);
       const armBuf = allocChunk(nArm);
       for (let j = 0; j < nArm; j++) {
         const s = rng.next();
-        const ax = (cx0 - 0.21) + s * (ENV_POS[0] + 0.16 - (cx0 - 0.21));
+        const ax = (cx0 + 0.24) + s * (ENV_POS[0] + 0.16 - (cx0 + 0.24));
         const ay = 1.10 + s * (ENV_POS[1] - 1.10);
         const az = cz0 + s * (ENV_POS[2] - 0.05 - cz0);
         const a = rng.next() * TAU;
@@ -1603,12 +1603,12 @@
       }
 
       // Head + Cyan Lab Safety Goggles + Scientist Hair!
-      const nHead = Math.floor(5500 * density);
+      const nHead = Math.floor(11000 * density);
       const headSph = sphere(nHead);
       const headBuf = allocChunk(nHead);
       for (let j = 0; j < nHead; j++) {
         const sx = headSph[j*3], sy = headSph[j*3+1], sz = headSph[j*3+2];
-        const r = 0.165;
+        const r = 0.26;
         let col = [1.0, 0.83, 0.67]; // warm skin
         let shade = 1.18;
         // Fluffy lab hair cap on top & back
@@ -1626,7 +1626,7 @@
           }
         }
         const o = j * STRIDE;
-        headBuf[o] = cx0 + sx * r; headBuf[o+1] = 1.38 + sy * r * 1.08; headBuf[o+2] = cz0 + sz * r;
+        headBuf[o] = cx0 + sx * r; headBuf[o+1] = 1.62 + sy * r * 1.08; headBuf[o+2] = cz0 + sz * r;
         headBuf[o+3] = sx; headBuf[o+4] = sy; headBuf[o+5] = sz;
         headBuf[o+6] = col[0]; headBuf[o+7] = col[1]; headBuf[o+8] = col[2];
         headBuf[o+9] = cx0; headBuf[o+10] = 1.38; headBuf[o+11] = cz0;
@@ -1635,9 +1635,9 @@
       }
 
       // GLOWING GOLDEN ENVELOPE / LETTER ([✉]) pulled out from lab coat pocket!
-      const nEnv = Math.floor(9500 * density);
+      const nEnv = Math.floor(16000 * density);
       const envBuf = allocChunk(nEnv);
-      const envW = 0.44, envH = 0.29;
+      const envW = 0.58, envH = 0.38;
       const letterBorn = LETTER_OUT * BAR;
       for (let j = 0; j < nEnv; j++) {
         const u = rng.uniform(-1, 1); // -1..1 width
@@ -2414,7 +2414,7 @@
 
   // Authentic Python/WebGL Chemistry Code shown in "Lab Kodu + Mesaj" mode
   const CODE_LINES = [
-    '# chemist_newyear.py — 3D ASCII Kimya Yeni Yıl Deneyi',
+    '# pehlivancore_newyear.py — 3D ASCII Kimya Yeni Yıl Deneyi',
     'import numpy as np',
     'BAR = 120 / 106.8  # sinematik ritim ölçüsü',
     'DROP_OPEN, LAYERS, RIM_GOLD = 0.0, 2.36, 8.45',
@@ -2574,6 +2574,20 @@
     roundRectPath(ctx, 44, 26, W - 88, panelH - 56, 24);
     ctx.stroke();
 
+    // Subtle ASCII effects: corner sparks + ornament under the badge
+    ctx.save();
+    ctx.font = `500 16px 'JetBrains Mono', Consolas, monospace`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(255, 204, 84, 0.42)';
+    ctx.fillText('✦', 44 + 36, 26 + 36);
+    ctx.fillText('✦', W - 44 - 36, 26 + 36);
+    ctx.fillText('✦', 44 + 36, panelH - 26 - 36);
+    ctx.fillText('✦', W - 44 - 36, panelH - 26 - 36);
+    ctx.fillStyle = 'rgba(255, 208, 96, 0.34)';
+    ctx.fillText('· ✦ ·', W / 2, 103);
+    ctx.restore();
+
     // Top pill badge: "ÖNLÜKLÜ KİMYAGERİN MEKTUBU"
     ctx.fillStyle = 'rgba(30, 42, 74, 0.85)';
     roundRectPath(ctx, W / 2 - 230, 46, 460, 42, 21);
@@ -2632,7 +2646,7 @@
     ctx.textAlign = 'left';
     ctx.fillStyle = 'rgba(142, 162, 202, 0.72)';
     ctx.font = `500 20px 'JetBrains Mono', Consolas, monospace`;
-    ctx.fillText(`✦ ${new Date().getFullYear()} → ${new Date().getFullYear() + 1} · chemist-newyear`, 92, panelH - 72);
+    ctx.fillText(`✦ ${new Date().getFullYear()} → ${new Date().getFullYear() + 1} · pehlivancore-newyear`, 92, panelH - 72);
 
     return canvas;
   }
@@ -2793,7 +2807,7 @@ void main(){
   }
   // m==1: Crisp White Lab Coat & Scientist details (self-lit clarity so scientist stands out!)
   if(m==1){
-    c=base*(.68+.62*dif+.35*rim)*a_shade;
+    c=base*(1.15+.72*dif+.45*rim)*a_shade;
   }
   // m==2: ERLENMEYER OUTER CONTOUR ("erlenin çevresi") ->
   //       Keep front window transparent so all 6 Red/Green chemical stripes shine cleanly inside,
@@ -2842,7 +2856,7 @@ void main(){
   // m==8: GLOWING GOLDEN ENVELOPE / LETTER held by the Chemist!
   if(m==8){
     float pulse=1.0+.18*sin(t*4.5);
-    c=base*(1.05+1.35*exp(-max(age,0.)*2.2))*pulse;
+    c=base*(1.45+1.35*exp(-max(age,0.)*2.2))*pulse;
   }
 
   float behind=smoothstep(1.3,-1.3,p.z);
@@ -3374,74 +3388,20 @@ void main(){
 
       // Top-left stage pill badge: · 3D ASCII
       ctx.save();
+      ctx.font = `700 18px 'JetBrains Mono', Consolas, monospace`;
+      const pillText = 'pehlivancore-newyear · 3D ASCII';
+      const pillW = ctx.measureText(pillText).width + 28;
       ctx.fillStyle = 'rgba(10, 18, 36, 0.78)';
-      roundRectPath(ctx, 24, 22, 312, 40, 20);
+      roundRectPath(ctx, 24, 22, pillW, 40, 20);
       ctx.fill();
       ctx.strokeStyle = 'rgba(68, 225, 148, 0.58)';
       ctx.lineWidth = 1.5;
       ctx.stroke();
-      ctx.font = `700 18px 'JetBrains Mono', Consolas, monospace`;
       ctx.textBaseline = 'middle';
       ctx.textAlign = 'left';
       ctx.fillStyle = '#7cf5b5';
-      ctx.fillText('chemist-newyear · 3D ASCII', 36, 43);
+      ctx.fillText(pillText, 38, 43);
       ctx.restore();
-
-      // SIDE FLOATING LETTER BUBBLE RIGHT BESIDE THE LAB-COATED CHEMIST ("yanda bizim yazdığımız mesaj belirsin")!
-      const msgAge = t - MSG_REVEAL * BAR;
-      if (msgAge > 0) {
-        const a = smooth(msgAge / 0.65);
-        ctx.save();
-        ctx.globalAlpha = a;
-
-        // Project envelope position onto 2D stage coordinates for connector line
-        const ep = mulMat4Vec4(viewRow, ENV_POS[0], ENV_POS[1], ENV_POS[2], 1.0);
-        const ex = (ep[0] / Math.max(0.1, ep[3]) * 0.5 + 0.5) * W;
-        const ey = (0.5 - ep[1] / Math.max(0.1, ep[3]) * 0.5) * ART;
-
-        const bx = W - 388, by = 370 - (1 - a) * 18, bw = 360, bh = 166;
-
-        // Glowing golden pointer line from envelope in chemist's hand to the side message bubble
-        ctx.strokeStyle = 'rgba(255, 208, 86, 0.72)';
-        ctx.lineWidth = 2;
-        ctx.setLineDash([6, 6]);
-        ctx.beginPath();
-        ctx.moveTo(clamp(ex, 420, W - 120), clamp(ey, 360, ART - 200));
-        ctx.lineTo(bx + 26, by + bh);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        ctx.fillStyle = 'rgba(11, 18, 36, 0.90)';
-        roundRectPath(ctx, bx, by, bw, bh, 18);
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(255, 208, 86, 0.85)';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        ctx.font = `700 17px 'JetBrains Mono', Consolas, monospace`;
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'top';
-        ctx.fillStyle = '#ffd264';
-        const headWho = state.name ? `${L.sideBubbleHead} → ${state.name}` : L.sideBubbleHead;
-        ctx.fillText(headWho.slice(0, 28), bx + 18, by + 15);
-
-        ctx.font = `500 19px system-ui, -apple-system, 'Segoe UI', sans-serif`;
-        ctx.fillStyle = '#eef4ff';
-        const rawMsg = (state.message || L.presets.sicak).trim();
-        const bLines = wrapLines(ctx, rawMsg, bw - 36).slice(0, 3);
-        bLines.forEach((ln, idx) => {
-          const shown = (idx === 2 && rawMsg.length > 95) ? (ln.slice(0, 32) + '…') : ln;
-          ctx.fillText(shown, bx + 18, by + 48 + idx * 27);
-        });
-
-        if (state.signature) {
-          ctx.font = `600 16px 'JetBrains Mono', Consolas, monospace`;
-          ctx.textAlign = 'right';
-          ctx.fillStyle = '#ffc858';
-          ctx.fillText(`— ${state.signature}`, bx + bw - 18, by + bh - 26);
-        }
-        ctx.restore();
-      }
 
       // Stage footer HUD
       const y = ART - 38;
@@ -4686,11 +4646,11 @@ void main(){
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     const slug = slugify(state.name || state.title || 'yeni-yil');
-    a.download = `chemist-newyear-${slug}.html`;
+    a.download = `pehlivancore-newyear-${slug}.html`;
     a.href = url;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
-    showToast(L.htmlToast(`chemist-newyear-${slug}.html`));
+    showToast(L.htmlToast(`pehlivancore-newyear-${slug}.html`));
   });
 
   // =========================================================================
