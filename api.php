@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Chemist New Year — 3D ASCII Greeting Card
+ * Pehlivancore New Year — 3D ASCII Greeting Card
  * Hardened 30-Day (1 Month) Share Link API (api.php)
  *
  * SPDX-License-Identifier: MIT
