@@ -1,9 +1,9 @@
 # 🧪 Pehlivancore New Year — 3D ASCII Kimya Yılbaşı Kartı / 3D ASCII Pehlivancore New Year Card
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b.svg)](LICENSE.md)
-[![WebGL2](https://img.shields.io/badge/Engine-WebGL2%20GLSL%20ES%203.00-22c55e.svg)](#)
-[![PHP 8+](https://img.shields.io/badge/Backend-PHP%208%2B%20%2830--Day%20Link%29-3b82f6.svg)](#)
-[![Lang: TR | EN](https://img.shields.io/badge/i18n-TR%20%7C%20EN-a855f7.svg)](#)
+![WebGL2](https://img.shields.io/badge/Engine-WebGL2%20GLSL%20ES%203.00-22c55e.svg)
+![PHP 8+](https://img.shields.io/badge/Backend-PHP%208%2B%20%2830--Day%20Link%29-3b82f6.svg)
+![Lang: TR | EN](https://img.shields.io/badge/i18n-TR%20%7C%20EN-a855f7.svg)
 
 > **🇹🇷 Türkçe:** Sinematik **kırmızı damla kamera takibiyle** başlayan, boş bir 3D ASCII erlene sırayla **1 kat kırmızı / 1 kat yeşil** kimyasal damlatıp ağzına kadar dolduran; dolunca çevresini **ilerleyen sarı + beyaz/sarı yanıp sönen** yeni yıl ışıklarıyla saran, sağında-solunda **havai fişekler** patlatıp önüne **5 belirgin hediye kutusu** dizen ve sonunda **beyaz önlüklü kimyagerin** gelip cebinden çıkardığı **mektupla** kişisel mesajınızı hem yanda hem alt panelde gösteren, **1 ay (30 gün) geçerli link & karekod** destekli 3D ASCII yeni yıl tebrik kartı.
 >
